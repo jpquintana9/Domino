@@ -1,0 +1,55 @@
+package ar.edu.unlu.poo.modelo;
+
+import java.util.ArrayList;
+
+public class Jugador {
+    private String nombre;
+    private ArrayList<Ficha> mano;
+    private int puntaje;
+
+    public Jugador(String nombre){
+        this.nombre = nombre;
+        this.mano = new ArrayList<>();
+        this.puntaje = 0;
+    }
+
+    public void recibirFicha(Ficha fichaNueva){
+        this.mano.add(fichaNueva);
+    }
+
+    public void jugarFicha(Ficha ficha){
+        //IMPLEMENTAR
+    }
+
+    public int cantidadFichas(){
+        return mano.size();
+    }
+
+    public boolean tieneFichas(){
+        return cantidadFichas()>0;
+    }
+
+    public Ficha getDobleMayor(){
+        Ficha dobleMayor = null;
+        for (Ficha ficha: mano){
+            if(ficha.esDoble()){
+                if(dobleMayor==null || ficha.getValor()>dobleMayor.getValor()){
+                    dobleMayor = ficha;
+                }
+            }
+        }
+        return dobleMayor;
+    }
+
+    public Ficha getFichaMayor(){
+        Ficha fichaMayor = null;
+        for(Ficha ficha: mano){
+            if(fichaMayor==null || ficha.getValor()>fichaMayor.getValor()){
+                fichaMayor = ficha;
+            }
+        }
+        return fichaMayor;
+    }
+
+
+}
