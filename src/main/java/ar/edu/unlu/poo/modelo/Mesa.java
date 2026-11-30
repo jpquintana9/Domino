@@ -68,4 +68,20 @@ public class Mesa {
         }
         return false;
     }
+
+    @Override
+    public String toString() {
+        if (cadenaDeFichas.isEmpty()) {
+            return "La mesa está vacía.";
+        }
+
+        StringBuilder cadena = new StringBuilder();
+
+        for (Ficha ficha : cadenaDeFichas) {
+            cadena.append(ficha).append(" ");
+        }
+
+        return cadena.toString().trim();
+    }
+
 }

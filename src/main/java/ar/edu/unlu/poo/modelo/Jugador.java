@@ -17,6 +17,10 @@ public class Jugador {
         this.mano.add(fichaNueva);
     }
 
+    public void removerFicha(Ficha fichaAEliminar){
+        this.mano.remove(fichaAEliminar);
+    }
+
     public void jugarFicha(Ficha ficha){
         //IMPLEMENTAR
     }
@@ -51,5 +55,28 @@ public class Jugador {
         return fichaMayor;
     }
 
+    public int calcularPuntaje() {
+        int puntaje = 0;
+        for(Ficha ficha: this.mano){
+            puntaje += ficha.getValor();
+        }
+        return puntaje;
+    }
 
+    public void aumentarPuntaje(int puntosGanados){
+        this.puntaje += puntosGanados;
+    }
+
+
+    public int getPuntaje() {
+        return puntaje;
+    }
+
+    public ArrayList<Ficha> getFichas() {
+        return mano;
+    }
+
+    public String getNombre() {
+        return this.nombre;
+    }
 }

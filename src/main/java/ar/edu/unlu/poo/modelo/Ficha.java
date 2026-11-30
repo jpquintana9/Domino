@@ -8,6 +8,11 @@ public class Ficha {
         this.ladoA = ladoA;
         this.ladoB = ladoB;
     }
+    @Override
+
+    public String toString() {
+        return "[" + ladoA + " | " + ladoB + "]";
+    }
 
     public boolean esDoble(){
         return ladoA==ladoB;
