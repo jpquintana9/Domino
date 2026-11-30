@@ -76,12 +76,40 @@ public class Mesa {
         }
 
         StringBuilder cadena = new StringBuilder();
+        Valor valorActual = valorExtremoIzq;
 
         for (Ficha ficha : cadenaDeFichas) {
-            cadena.append(ficha).append(" ");
+
+            Valor ladoA = ficha.getLadoA();
+            Valor ladoB = ficha.getLadoB();
+
+            if (ladoA != valorActual) {
+                Valor auxiliar = ladoA;
+                ladoA = ladoB;
+                ladoB = auxiliar;
+            }
+
+            cadena.append("[")
+                    .append(ladoA)
+                    .append(" | ")
+                    .append(ladoB)
+                    .append("] ");
+
+            valorActual = ladoB;
         }
 
         return cadena.toString().trim();
     }
+
+    public void devolverFichas(BolsaDeFichas bolsa) {
+        for (Ficha ficha : cadenaDeFichas) {
+            bolsa.recibirFicha(ficha);
+        }
+
+        cadenaDeFichas.clear();
+        valorExtremoIzq = null;
+        valorExtremoDer = null;
+    }
+
 
 }

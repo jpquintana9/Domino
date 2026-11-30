@@ -25,7 +25,7 @@ public class VistaConsola implements IVista {
         areaTexto = new TextArea();
         areaTexto.setEditable(false);
         areaTexto.setWrapText(true);
-
+        areaTexto.setStyle("-fx-font-family: 'Monospaced'; -fx-font-size: 14px;");
         campoEntrada = new TextField();
         campoEntrada.setPromptText("Escribí tu mensaje...");
 
@@ -45,6 +45,8 @@ public class VistaConsola implements IVista {
         stage.setScene(scene);
 
         stage.setOnShown(e -> campoEntrada.requestFocus());
+
+        limpiarPantalla();
     }
 
     public void onEnviar(EventHandler<ActionEvent> handler) {
@@ -54,6 +56,21 @@ public class VistaConsola implements IVista {
 
     public String getTextoEntrada() {
         return campoEntrada.getText();
+    }
+
+    private void mostrarEncabezado() {
+        areaTexto.appendText("""
+                 ,------.   ,-----. ,--.   ,--.,--.,--.  ,--. ,-----.
+                 |  .-.  \\ '  .-.  '|   `.'   ||  ||  ,'.|  |'  .-.  '
+                 |  |  \\  :|  | |  ||  |'.'|  ||  ||  |' '  ||  | |  |
+                 |  '--'  /'  '-'  '|  |   |  ||  ||  | `   |'  '-'  '
+                 `-------'  `-----' `--'   `--'`--'`--'  `--' `-----'
+                """);
+    }
+
+    public void limpiarPantalla() {
+        areaTexto.clear();
+        mostrarEncabezado();
     }
 
     public void limpiarEntrada() {
@@ -82,14 +99,16 @@ public class VistaConsola implements IVista {
 
     @Override
     public void mostrarMesa(String mesa) {
-        mostrarMensaje("Mesa:\n" + mesa);
+        mostrarMensaje("MESA:\n" + mesa + "\n");
     }
 
     @Override
-    public void mostrarTurno(String nombreJugador) {
-        mostrarMensaje("Turno de: " + nombreJugador);
+    public void mostrarTurno(String nombreJugador, int fichasEnPozo) {
+        mostrarMensaje(
+                "Turno de: " + nombreJugador +
+                        "\t\t Fichas en pozo: " + fichasEnPozo + "\n"
+        );
     }
-
     public void mostrar() {
         stage.show();
     }

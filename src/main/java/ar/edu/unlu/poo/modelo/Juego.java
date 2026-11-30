@@ -29,7 +29,7 @@ public class Juego extends Observable {
         bolsa.mezclarFichas();
 
         for (Jugador jugador : jugadores) {
-            for (int i = 0; i < 7; i++) {
+            for (int i = 0; i < 3; i++) {
                 jugador.recibirFicha(bolsa.darFicha());
             }
         }
@@ -95,8 +95,8 @@ public class Juego extends Observable {
         }
         mesa.agregarPrimeraFicha(fichaSeleccionada);
         jugadores.get(turnoActual).removerFicha(fichaSeleccionada);
-        this.avanzarTurno();
         notificarObservadores(Eventos.FICHA_JUGADA);
+        this.avanzarTurno();
     }
 
     public void jugarFicha(Ficha fichaSeleccionada, Extremo extremo) {
@@ -116,15 +116,29 @@ public class Juego extends Observable {
         Jugador ganador = obtenerGanador();
 
         if (ganador != null) {
-            sumarPuntajeAGanador();
+            sumarPuntajeAGanador(ganador);
 
             if (terminoLaPartida(ganador)) {
                 return;
             }
-            // Pendiente: iniciar nueva ronda.
+            reiniciarRonda();
         } else {
             avanzarTurno();
         }
+    }
+
+    private boolean estaBloqueada() {
+        if (!bolsa.estaVacia()) {
+            return false;
+        }
+
+        for (Jugador jugador : jugadores) {
+            if (puedeJugar(jugador)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public void iniciarPartida(){
@@ -147,15 +161,47 @@ public class Juego extends Observable {
         return false;
     }
 
-    public void pasar(){
+    public void pasar() {
         Jugador jugadorActual = jugadores.get(turnoActual);
-        while (!puedeJugar(jugadorActual) && (!this.bolsa.estaVacia())) {
+
+        while (!puedeJugar(jugadorActual) && !bolsa.estaVacia()) {
             jugadorActual.recibirFicha(bolsa.darFicha());
             notificarObservadores(Eventos.ROBAR_FICHA);
         }
-        if((!puedeJugar(jugadorActual) && bolsa.estaVacia())){
+
+        if (!puedeJugar(jugadorActual) && bolsa.estaVacia()) {
+
+            if (estaBloqueada()) {
+                Jugador ganador = obtenerGanadorPorBloqueo();
+
+                sumarPuntajeAGanador(ganador);
+
+                if (terminoLaPartida(ganador)) {
+                    return;
+                }
+
+                reiniciarRonda();
+                return;
+            }
+
             avanzarTurno();
         }
+    }
+
+    private Jugador obtenerGanadorPorBloqueo() {
+        Jugador ganador = null;
+        int menorPuntaje = Integer.MAX_VALUE;
+
+        for (Jugador jugador : jugadores) {
+            int puntaje = jugador.calcularPuntaje();
+
+            if (puntaje < menorPuntaje) {
+                menorPuntaje = puntaje;
+                ganador = jugador;
+            }
+        }
+
+        return ganador;
     }
 
     public Jugador obtenerGanador(){
@@ -169,14 +215,15 @@ public class Juego extends Observable {
         return jugadorGanador;
     }
 
-    public void sumarPuntajeAGanador(){
+    public void sumarPuntajeAGanador(Jugador jugadorGanador) {
         int puntaje = 0;
-        Jugador jugadorGanador = obtenerGanador();
-        for(Jugador jugador: jugadores){
-            if(jugador != jugadorGanador){
+
+        for (Jugador jugador : jugadores) {
+            if (jugador != jugadorGanador) {
                 puntaje += jugador.calcularPuntaje();
             }
         }
+
         jugadorGanador.aumentarPuntaje(puntaje);
         notificarObservadores(Eventos.RONDA_TERMINADA);
     }
@@ -196,5 +243,25 @@ public class Juego extends Observable {
     public Mesa getMesa() {
         return mesa;
     }
+
+    public void reiniciarRonda() {
+        for (Jugador jugador : jugadores) {
+            jugador.devolverFichas(bolsa);
+        }
+
+        mesa.devolverFichas(bolsa);
+
+        bolsa.mezclarFichas();
+        repartirFichas();
+
+        turnoActual = jugadores.indexOf(devolverJugadorInicial());
+
+        notificarObservadores(Eventos.PARTIDA_INICIADA);
+    }
+
+    public BolsaDeFichas getBolsa() {
+        return bolsa;
+    }
+
 
 }

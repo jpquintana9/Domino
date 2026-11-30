@@ -22,6 +22,10 @@ public class BolsaDeFichas {
         }
     }
 
+    public void recibirFicha(Ficha ficha) {
+        fichas.add(ficha);
+    }
+
     public void mezclarFichas(){
         Collections.shuffle(this.fichas);
     }

@@ -8,6 +8,6 @@ public interface IVista {
 
     void mostrarMesa(String mesa);
 
-    void mostrarTurno(String nombreJugador);
+    void mostrarTurno(String nombreJugador, int fichasEnPozo);
 
 }

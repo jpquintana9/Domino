@@ -79,4 +79,12 @@ public class Jugador {
     public String getNombre() {
         return this.nombre;
     }
+
+    public void devolverFichas(BolsaDeFichas bolsa) {
+        for (Ficha ficha : mano) {
+            bolsa.recibirFicha(ficha);
+        }
+        mano.clear();
+    }
+
 }
