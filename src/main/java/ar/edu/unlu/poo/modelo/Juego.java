@@ -25,7 +25,7 @@ public class Juego extends Observable {
         jugadores.add(jugador);
     }
 
-    public void repartirFichas() {
+    private void repartirFichas() {
         bolsa.mezclarFichas();
 
         for (Jugador jugador : jugadores) {
@@ -35,7 +35,7 @@ public class Juego extends Observable {
         }
     }
 
-    public Jugador devolverJugadorInicial(){
+    private Jugador devolverJugadorInicial(){
         Jugador jugadorInicial = null;
         Ficha dobleMayor = null;
 
@@ -66,7 +66,7 @@ public class Juego extends Observable {
         return jugadores.get(this.turnoActual);
     }
 
-    public void avanzarTurno(){
+    private void avanzarTurno(){
         this.turnoActual++;
         if(turnoActual == jugadores.size()){
             turnoActual = 0;
@@ -74,7 +74,7 @@ public class Juego extends Observable {
         this.notificarObservadores(Eventos.AVANZA_TURNO);
     }
 
-    public boolean sePuedeIniciarPartida() {
+    private boolean sePuedeIniciarPartida() {
         return jugadores.size() >= 2 && jugadores.size() <= 4;
     }
 
@@ -204,7 +204,7 @@ public class Juego extends Observable {
         return ganador;
     }
 
-    public Jugador obtenerGanador(){
+    private Jugador obtenerGanador(){
         Jugador jugadorGanador = null;
         for(Jugador jugador: jugadores){
             if(jugador.cantidadFichas()==0){
@@ -215,7 +215,7 @@ public class Juego extends Observable {
         return jugadorGanador;
     }
 
-    public void sumarPuntajeAGanador(Jugador jugadorGanador) {
+    private void sumarPuntajeAGanador(Jugador jugadorGanador) {
         int puntaje = 0;
 
         for (Jugador jugador : jugadores) {
@@ -228,7 +228,7 @@ public class Juego extends Observable {
         notificarObservadores(Eventos.RONDA_TERMINADA);
     }
 
-    public boolean terminoLaPartida(Jugador jugadorGanador) {
+    private boolean terminoLaPartida(Jugador jugadorGanador) {
         if (jugadorGanador.getPuntaje() >= puntajeObjetivo) {
             notificarObservadores(Eventos.PARTIDA_TERMINADA);
             return true;
@@ -244,7 +244,7 @@ public class Juego extends Observable {
         return mesa;
     }
 
-    public void reiniciarRonda() {
+    private void reiniciarRonda() {
         for (Jugador jugador : jugadores) {
             jugador.devolverFichas(bolsa);
         }
