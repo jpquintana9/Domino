@@ -1,6 +1,8 @@
 package ar.edu.unlu.poo.modelo;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class Jugador {
     private String nombre;
@@ -19,10 +21,6 @@ public class Jugador {
 
     public void removerFicha(Ficha fichaAEliminar){
         this.mano.remove(fichaAEliminar);
-    }
-
-    public void jugarFicha(Ficha ficha){
-        //IMPLEMENTAR
     }
 
     public int cantidadFichas(){
@@ -73,7 +71,7 @@ public class Jugador {
     }
 
     public ArrayList<Ficha> getFichas() {
-        return mano;
+        return Collections.unmodifiableList(mano);
     }
 
     public String getNombre() {
